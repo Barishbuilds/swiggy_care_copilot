@@ -1,4 +1,4 @@
-# Swiggy Care Copilot
+﻿# Swiggy Care Copilot
 
 ## Overview
 
@@ -41,6 +41,8 @@ Run the following commands from the project root in the given order:
 6. Train, evaluate and save refund-risk models: `python -m src.train`
 7. Set `RISK_THRESHOLD` in `src/predict.py` to the threshold reported by training.
 
+8. Train and evaluate ticket classifiers: python -m src.text
+
 The existing raw datasets do not need to be regenerated during normal development.
 
 Additional reproduction commands will be added as the remaining project components are implemented.
@@ -72,11 +74,5 @@ All pinned dependencies are recorded in requirements.txt.
 
 ## Development status
 
-Part A and Part B have been implemented, including synthetic data
-generation, data auditing, exploratory data analysis, data cleaning,
-feature engineering, customer segmentation, refund-risk modelling,
-hyperparameter tuning, fairness evaluation and model versioning.
-
-Ticket text classification, policy retrieval, the care agent and
-API serving are under development.
+Parts A, B and C are implemented. Policy retrieval, the care agent and API serving are pending.
 
