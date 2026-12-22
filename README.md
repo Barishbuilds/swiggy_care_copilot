@@ -1,5 +1,72 @@
+# Swiggy Care Copilot
+
 ## Overview
+
+Swiggy Care Copilot is an end-to-end data science and AI engineering project designed to predict refund risk, classify customer support tickets and provide care-policy assistance.
+
+The project consists of six parts:
+
+- Part A: Repository foundation, data audit, cleaning and feature engineering.
+- Part B: Customer segments and refund-risk modelling.
+- Part C: Ticket text classification.
+- Part D: Policy retrieval and grounded answers.
+- Part E: Care agent with tools and memory.
+- Part F: API serving, batch versus real-time prediction and model documentation.
+
+All data used in this project is synthetic. This project is not affiliated with Swiggy.
+
 ## Setup
+
+Create a virtual environment:
+
+`python -m venv .venv`
+
+Activate the environment on Windows:
+
+`.\.venv\Scripts\Activate.ps1`
+
+Install the dependencies:
+
+`python -m pip install -r requirements.txt`
+
 ## How to reproduce
+
+Run the following commands from the project root in the given order:
+
+1. Generate the synthetic datasets: `python src/generate_data.py`
+2. Generate the data audit: `python -m src.data`
+3. Generate the exploratory data analysis report: `python -m src.eda`
+
+The existing raw datasets do not need to be regenerated during normal development.
+
+Additional reproduction commands will be added as the remaining project components are implemented.
+
 ## Repository layout
+
+| Path | Description |
+|---|---|
+| data/raw/ | Original synthetic datasets |
+| data/processed/ | Cleaned and engineered datasets |
+| src/ | Reusable Python modules |
+| notebooks/ | Data exploration |
+| models/ | Trained models and model registry |
+| prompts/ | System prompt templates |
+| docs/ | Data analysis and evaluation reports |
+| app.py | Planned FastAPI application |
+| requirements.txt | Pinned Python dependencies |
+
 ## Versions used
+
+| Package | Version |
+|---|---|
+| Python | 3.12.8 |
+| NumPy | 2.5.5 |
+| Pandas | 3.1.2 |
+| Tabulate | 0.10.0 |
+
+All pinned dependencies are recorded in requirements.txt.
+
+## Development status
+
+Repository initialization, synthetic data generation, raw data auditing and exploratory data analysis have been completed. Data cleaning, feature engineering and subsequent modelling components are under development.
+
