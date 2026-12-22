@@ -43,6 +43,8 @@ Run the following commands from the project root in the given order:
 
 8. Train and evaluate ticket classifiers: python -m src.text
 
+9. Build and evaluate policy retrieval: python -m src.rag
+
 The existing raw datasets do not need to be regenerated during normal development.
 
 Additional reproduction commands will be added as the remaining project components are implemented.
@@ -74,5 +76,5 @@ All pinned dependencies are recorded in requirements.txt.
 
 ## Development status
 
-Parts A, B and C are implemented. Policy retrieval, the care agent and API serving are pending.
+Parts A, B, C and D are implemented. The care agent and API serving are pending.
 
