@@ -33,9 +33,11 @@ Install the dependencies:
 
 Run the following commands from the project root in the given order:
 
-1. Generate the synthetic datasets: `python src/generate_data.py`
-2. Generate the data audit: `python -m src.data`
-3. Generate the exploratory data analysis report: `python -m src.eda`
+1. Generate synthetic datasets: `python src/generate_data.py`
+2. Generate data audit and cleaned orders: `python -m src.data`
+3. Generate EDA report: `python -m src.eda`
+4. Generate engineered features: `python -m src.features`
+5. Generate customer segments and modelling data: `python -m src.segments`
 
 The existing raw datasets do not need to be regenerated during normal development.
 
