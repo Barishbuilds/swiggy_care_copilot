@@ -6,7 +6,7 @@
 - NumPy: 2.5.5
 - Pandas: 3.1.2
 
-## Dataset Overview
+## Raw Dataset Overview
 
 - Total rows: 4080
 - Total columns: 21
@@ -54,3 +54,93 @@
 | orders_last_90d      | 4080.0000 |  10.9130 |   5.7751 |   1.0000 |   5.0000 |  13.0000 |  15.0000 |   22.0000 |
 | avg_order_value_inr  | 4080.0000 | 370.7203 | 184.1743 | 156.0000 | 262.0000 | 298.5000 | 355.0000 |  963.0000 |
 | refund_requested     | 4080.0000 |   0.1069 |   0.3090 |   0.0000 |   0.0000 |   0.0000 |   0.0000 |    1.0000 |
+
+## Data Cleaning Decisions
+
+### Duplicate Removal
+
+Removed 80 exact duplicate rows,
+preserving the first occurrence of each observation.
+
+### Date Conversion
+
+Converted order_date into a datetime column using
+the explicit format %d-%m-%Y.
+
+### Missing Value Treatment
+
+| Column | Imputation Statistic | Value |
+|---|---|---:|
+| restaurant_rating | Median | 4.1 |
+| customer_age | Median | 41.0 |
+
+The median restaurant rating represents a typical
+rating and is relatively resistant to unusually low
+or high observations.
+
+The median customer age represents the central age
+of customers without being strongly influenced
+by extreme observations.
+
+### Outlier Treatment
+
+- Q1: 245.0
+- Q3: 429.0
+- IQR: 184.0
+- Lower fence: -31.0
+- Upper fence: 705.0
+- Flagged orders: 410
+
+The 1.5 x IQR rule was used to identify unusual
+order values.
+
+Deleting these observations could remove legitimate
+high-value transactions and potentially useful
+information for refund-risk prediction.
+
+Therefore, all orders were retained and flagged using
+the boolean column is_high_value_order.
+
+## Cleaned Dataset Summary
+
+- Total rows: 4000
+- Total columns: 22
+- Missing values: 0
+- Duplicate order IDs: 0
+
+## Feature Engineering Decisions
+
+### Distance Binning
+
+Bin edges: 0, 3, 6, 10 and positive infinity.
+
+Labels: Short, Medium, Long and Very Long.
+
+The intervals are right-inclusive, with the lowest
+boundary included.
+
+### Membership Encoding
+
+- Basic = 0
+- Silver = 1
+- Gold = 2
+
+Alphabetical encoding would assign Gold a smaller
+numerical value than Silver.
+This would incorrectly represent the membership hierarchy.
+
+### Feature Scaling
+
+Feature scaling is not performed during feature engineering.
+
+During model training, scaling will be fitted only on
+the training data and applied to the test data using
+the fitted transformation to prevent test-set leakage.
+
+A known simplification of the assignment is that
+cleaning and customer segmentation statistics are
+computed using all observations by design.
+
+In production machine learning, data-dependent
+preprocessing would normally be fitted using training
+data only.
