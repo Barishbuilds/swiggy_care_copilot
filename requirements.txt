@@ -11,6 +11,7 @@ comm==0.2.3
 debugpy==1.8.23
 defusedxml==0.7.1
 executing==2.3.0
+fastapi==0.168.4
 filelock==4.7.0
 fsspec==2026.9.0
 h11==0.16.0
@@ -62,6 +63,7 @@ sentence-transformers==6.3.0
 setuptools==84.2.1
 shellingham==1.5.4
 stack-data==0.6.3
+starlette==1.11.2
 sympy==1.14.0
 tabulate==0.10.0
 threadpoolctl==3.8.0
