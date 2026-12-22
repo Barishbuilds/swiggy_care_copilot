@@ -38,6 +38,8 @@ Run the following commands from the project root in the given order:
 3. Generate EDA report: `python -m src.eda`
 4. Generate engineered features: `python -m src.features`
 5. Generate customer segments and modelling data: `python -m src.segments`
+6. Train, evaluate and save refund-risk models: `python -m src.train`
+7. Set `RISK_THRESHOLD` in `src/predict.py` to the threshold reported by training.
 
 The existing raw datasets do not need to be regenerated during normal development.
 
@@ -70,5 +72,11 @@ All pinned dependencies are recorded in requirements.txt.
 
 ## Development status
 
-Repository initialization, synthetic data generation, raw data auditing and exploratory data analysis have been completed. Data cleaning, feature engineering and subsequent modelling components are under development.
+Part A and Part B have been implemented, including synthetic data
+generation, data auditing, exploratory data analysis, data cleaning,
+feature engineering, customer segmentation, refund-risk modelling,
+hyperparameter tuning, fairness evaluation and model versioning.
+
+Ticket text classification, policy retrieval, the care agent and
+API serving are under development.
 
